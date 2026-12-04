@@ -37,17 +37,20 @@ Folder | Needs to be writable by the web server | Why
 
 After installing, you can make `includes/` read-only again.
 
-{% include icon-warn.html %} Uploaded files are stored in `files/` inside the web root. They are protected only by `files/.htaccess` (`deny from all`), which uses Apache 2.2 syntax. Make sure your web server really blocks direct access:
+{% include icon-warn.html %} Uploaded files are stored in `files/` inside the web root. Logged-in users download them through `fileviewer.php`, which checks permissions, so the web server must refuse every direct request to `files/`:
 
-* **Apache 2.4:** the old syntax only works with `mod_access_compat`. Otherwise put this in `files/.htaccess` or your site configuration:
+* **Apache:** from v5.0.1, `files/.htaccess` and `files/temp/.htaccess` do this on Apache 2.4 and 2.2. In v5.0.0 they used Apache 2.2 syntax: on Apache 2.4, `files/` answered with a 500 error instead of a deny, and `files/temp/` could be downloaded. The `.htaccess` files only work when Apache reads them. If your site has `AllowOverride None`, add this to the site configuration instead:
 
-        Require all denied
+        <Directory /path/to/web2project/files>
+            Require all denied
+        </Directory>
 
-* **nginx** ignores `.htaccess`; add a rule to your server block:
+* **nginx** ignores `.htaccess`; add these rules to your server block:
 
         location ^~ /files/ { deny all; }
+        location ~ /\.ht { deny all; }
 
-Then check that `http://{web2project-install}/files/` returns 403 Forbidden. Logged-in users still download files through `fileviewer.php`, which checks permissions. See [Security Notes](/docs/security-notes.html).
+Then check that `http://{web2project-install}/files/` and `http://{web2project-install}/files/temp/` return 403 Forbidden. See [Security Notes](/docs/security-notes.html).
 
 ## Scheduled tasks (cron)
 

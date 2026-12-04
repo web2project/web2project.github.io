@@ -3,7 +3,7 @@ layout: page
 title: Security Notes and Known Limitations
 ---
 
-**Applies to**: v5.0.0
+**Applies to**: v5.0.0 and v5.0.1
 
 This page lists the security settings worth checking after you install web2project, and the known limitations that haven't been fixed yet, with ways to reduce the risk until they are. Report new problems in the [issue tracker](https://github.com/web2project/web2project/issues).
 
@@ -19,9 +19,9 @@ This page lists the security settings worth checking after you install web2proje
 
 ### Uploaded files are stored inside the web root
 
-Uploaded files are saved in `files/` under the web2project folder. The only thing that stops a browser from downloading them directly, without logging in or any permission check, is `files/.htaccess`. It uses Apache 2.2 syntax, so it does nothing on Apache 2.4 without `mod_access_compat`, and nginx ignores it entirely.
+Uploaded files are saved in `files/` under the web2project folder. Only the web server stops a browser from downloading them directly, without logging in or any permission check. From v5.0.1, `files/.htaccess` and `files/temp/.htaccess` do this on Apache 2.2 and 2.4, as long as Apache reads `.htaccess` files. In v5.0.0 they used Apache 2.2 syntax: on Apache 2.4, `files/` answered with a 500 error instead of a deny, and `files/temp/` could be downloaded. nginx ignores `.htaccess` entirely.
 
-**What to do:** add `Require all denied` for `files/` on Apache 2.4, or `location ^~ /files/ { deny all; }` on nginx. Then check that `http://{web2project-install}/files/` returns 403 Forbidden. Logged-in users still get their files through `fileviewer.php`, which checks permissions. Details are in [Server and Database Configuration](/docs/server-configuration.html#files-and-folders).
+**What to do:** upgrade to v5.0.1. On nginx, or on Apache with `AllowOverride None`, add the rule to the server configuration. Then check that `http://{web2project-install}/files/` and `http://{web2project-install}/files/temp/` return 403 Forbidden. Logged-in users still get their files through `fileviewer.php`, which checks permissions. Details are in [Server and Database Configuration](/docs/server-configuration.html#files-and-folders).
 
 A configurable storage location outside the web root is planned ([#394](https://github.com/web2project/web2project/issues/394), [#395](https://github.com/web2project/web2project/issues/395)).
 

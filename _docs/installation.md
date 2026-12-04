@@ -38,7 +38,7 @@ More detail on each of these is in [Server and Database Configuration](/docs/ser
 
 > `wget -O - -q http://{web2project-install}/queuescanner.php`
 
-{% include icon-warn.html %} Uploaded files are stored in the `files` folder inside the web root, protected only by an Apache 2.2-style `.htaccess` file. On Apache 2.4 or nginx, add the rule from [Server and Database Configuration](/docs/server-configuration.html#files-and-folders) or anyone can download them without logging in. See [Security Notes](/docs/security-notes.html).
+{% include icon-warn.html %} Uploaded files are stored in the `files` folder inside the web root. From v5.0.1, its `.htaccess` blocks direct downloads on Apache 2.2 and 2.4. On nginx, or on Apache with `AllowOverride None`, add the rule from [Server and Database Configuration](/docs/server-configuration.html#files-and-folders) or anyone can download them without logging in. See [Security Notes](/docs/security-notes.html).
 
 {% include icon-warn.html %} If you run into any problems, we recommend that you resolve the issue and then delete `config.php` and drop the database tables to try again.
 
