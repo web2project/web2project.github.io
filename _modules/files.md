@@ -82,11 +82,15 @@ The form has these fields:
 
 Folders let you organise files in a tree of your own, alongside projects and categories. A folder isn't tied to a project, so one folder can hold files from several projects.
 
+<a href="/assets/docs/files/folders.png"><img src="/assets/docs/files/thumb-folders.png" alt="Files: Folders tab" /></a>
+
 The **Folders** tab, the last tab on the Files list, shows the folder tree starting at Root:
 
 * The current folder's name and description are shown at the top, with its files listed underneath. The home and back icons return to Root or to the parent folder.
 * Each subfolder shows how many files it holds. Click the count to show or hide those files, or click the folder's name to open it.
 * Beside each folder are icons to add a subfolder, add a new file to that folder, edit the folder, and delete it.
+
+<a href="/assets/docs/files/addedit_folder.png"><img src="/assets/docs/files/thumb-addedit_folder.png" alt="Files: folder add/edit form" /></a>
 
 The "New Folder" button, and the edit icon on a folder, open the folder form:
 
