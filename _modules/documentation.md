@@ -9,8 +9,8 @@ module_path: documentation
 module_creator: Jacques Archimède (Eureka)
 module_devs: Jacques Archimède (Eureka)
 module_version: 0.2
-module_source: https://github.com/web2project/web2project
-module_download: https://github.com/web2project/web2project/releases
+module_source: https://github.com/eureka2/web2project-documentation
+module_download: https://github.com/eureka2/web2project-documentation/archive/master.zip
 ---
 
 ## Module Overview

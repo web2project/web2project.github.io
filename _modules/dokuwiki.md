@@ -8,7 +8,7 @@ module_name: Dokuwiki
 module_path: dokuwiki
 module_creator: Klaus Buecher (opto)
 module_devs: Klaus Buecher (opto)
-module_version: 1.1
+module_version: 1.0.1
 module_source: https://github.com/opto/web2project-dokuwiki
 module_download: https://github.com/opto/web2project-dokuwiki/archive/master.zip
 ---
@@ -38,5 +38,5 @@ For download, use the <download as zip> button on the right, or use git for the 
 
 ## Development Status
 
-* v1.1 Update Release: 2013 November
+* v1.0.1 Update Release: 2013 November
 * v1.0 Initial Release: 2012

@@ -5,10 +5,10 @@ title: Holiday Module
 category: addon-module
 
 module_name: Holiday
-module_path: holidays
+module_path: holiday
 module_creator: Jacques Archimède (Eureka)
 module_devs: Jacques Archimède (Eureka)<br />& D. Keith Casey, Jr (caseysoftware)
-module_version: 1.1.0
+module_version: 1.1
 module_source: https://github.com/web2project/modules-holiday
 module_download: https://github.com/web2project/modules-holiday/archive/holiday-v1.1.zip
 ---
