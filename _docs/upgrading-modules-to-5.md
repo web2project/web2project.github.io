@@ -9,7 +9,7 @@ category: "module building guide"
 
 Web2project v5.0 removes code that has been deprecated since the v2.x and v3.x releases. Most of it has logged "has been deprecated" notices for years. An Add On module that still uses any of it will stop with an error such as `Call to undefined function db_exec()` or `Class "CAppUI" not found`.
 
-This page lists what was removed and what to use instead, plus the other v5.0 changes that affect modules.
+This page lists what was removed and what to use instead, plus the other v5.0 changes that affect modules. The changes in v5.0.1 and v5.1 are at the end, under [Changes in v5.0.1 and v5.1](#changes-in-v51).
 
 ## Requirements
 
@@ -251,3 +251,108 @@ Called with no argument, it returns whatever is held, as before.
 - A `contacts_tab.view.<name>.php` file in your module now adds a tab to the contact page, as the other `*_tab.view.*` files do for their pages. Before, the contact page never showed them.
 - Login names are unique (migration 077). `CUser::store()` reports a duplicate as "this user already exists" instead of a database error.
 - `CForum_Message::canEdit()` and `canDelete()` allow only the message's author or a user with edit rights on System. On save, a new message always gets the current user as its author, and an edited one keeps its stored author.
+
+## Changes in v5.0.1 and v5.1 {#changes-in-v51}
+
+These don't stop a v5.0 module from loading, but they change what the core system does for you, and a few need a small update.
+
+### Permission checks use the stored record (v5.0.1)
+
+- `load()` reads the row, binds it, then calls `canView()`, so a `canView()` override can rely on every field of the row (an owner, a private flag, a project). When the check fails, `load()` returns `false` and leaves the object as it was, so always check its result. `getFailure()` says why: `w2p_Core_BaseObject::FAILURE_NOT_FOUND` or `FAILURE_FORBIDDEN`.
+- `canViewStored()` (protected) says whether the user may view the record as it is stored. `bind()` fills the object from the request, so a `canEdit()` or `canDelete()` that only looks at `$this` checks what the request says, not the record it changes. Add the stored check to your overrides, as `CEvent` does:
+
+```
+public function canEdit()
+{
+    if (!parent::canEdit() || !$this->canViewStored()) {
+        return false;
+    }
+    // your own checks
+}
+```
+
+- `deleteWithProject($id, $project_id)` deletes one of a project's records when the project itself is deleted. It accepts the record by its `<prefix>_project` column even when the user couldn't view it on its own (another user's private record, for example); the delete right is still checked. `CProject::hook_postDelete()` uses it for the project's files, events and links.
+
+### load() with an invalid id fails (v5.1)
+
+`load(0)`, `load('')` and any id that isn't a positive integer now fail as not found. Before, `load(0)` on a loaded object reloaded that object's own row and returned `true`. Calling `load()` with no argument still reloads the object's own id.
+
+### The Delete button sits at the bottom right (v5.1)
+
+The core view and edit pages no longer list "delete ..." with the title block's links. `addDeleteButton()` stores the button, `show()` leaves it out, and `showDeleteButton()` prints it after the record's details, at their bottom right, away from the other buttons. `addCrumbDelete()` still works and keeps the button under the title. To match the core pages and still run on v5.0:
+
+```
+if (method_exists($titleBlock, 'addDeleteButton')) {
+    $titleBlock->addDeleteButton('delete todo', $canDelete, $msg);
+} else {
+    $titleBlock->addCrumbDelete('delete todo', $canDelete, $msg);
+}
+$titleBlock->show();
+
+// ...the record's details...
+
+if (method_exists($titleBlock, 'showDeleteButton')) {
+    $titleBlock->showDeleteButton();
+}
+```
+
+Either way the button calls your page's `delIt()`.
+
+### Gantt chart images (v5.1)
+
+`w2p_Output_GanttImage::render($params, $widthFraction, $alt)` returns the chart's `<img>` and the script that sets its width. `$params` is the chart script's query (`m`, `a`, `suppressHeaders` and your own values); it is encoded for you. `$widthFraction` is the chart's share of the space it has on the page (its container, not the window), for example `0.95`. In the script that draws the chart, read the width with `w2p_Output_GanttImage::requestWidth(w2PgetParam($_GET, 'width', 600))`, which returns a whole number from 300 to 1400. This replaces building the image URL in JavaScript with `document.write()`.
+
+```
+echo w2p_Output_GanttImage::render(array(
+    'm' => 'todos', 'a' => 'gantt', 'suppressHeaders' => 1,
+    'project_id' => (int) $project_id,
+), 0.95, $AppUI->_('Gantt Chart', UI_OUTPUT_RAW));
+```
+
+### Installing over existing tables (v5.1)
+
+A site converted from dotProject, or one where a module was removed without dropping its tables, may already have your tables when `install()` runs. `w2p_Database_Query::createTableIfNotExists($table)` builds `CREATE TABLE IF NOT EXISTS`, so the install carries on instead of failing. Use it in place of `createTable()`, as the core History, Links and Resources modules do.
+
+### Upgrades that touch a removable module's tables (v5.1)
+
+History, Links and Resources can be removed, and removing them drops their tables. A migration or `upgrade()` that changes one of those tables must check that it exists first, or the upgrade stops there. In SQL, the core migrations (060, 072, 075 and 077) run each such statement only when `information_schema` finds the table:
+
+```
+SET @w2p_sql = IF((SELECT COUNT(*) FROM information_schema.tables
+        WHERE table_schema = DATABASE() AND table_name = 'history') > 0,
+    'UPDATE `history` SET ...', 'DO 0');
+PREPARE w2p_stmt FROM @w2p_sql;
+EXECUTE w2p_stmt;
+DEALLOCATE PREPARE w2p_stmt;
+```
+
+### The old web2project theme is gone (v5.1)
+
+`style/web2project` now holds only its `images/` folder, which the core system and Add On modules still load images from: `w2PfindImage()` looks in the active theme first, then there. The theme's header, footer, sign-in pages, `main.css` and `overrides.php` are removed. Templates resolve from `style/bootstrap` and then `style/_common`, so don't link to anything else under `style/web2project`.
+
+### PHP 8.2: declare every property (v5.1)
+
+The core system now runs without deprecation notices. `base.php` hides them (`E_DEPRECATED`), so test your module with `error_reporting(E_ALL)` to see your own. PHP 8.2 deprecates setting a property the class doesn't declare.
+
+- Declare every property your class sets. A value your class works out itself and that isn't a column of its table (a total, a related list) also goes in `$_derivedProperties`: `bind()` then never fills it from a posted form, so `store()` can't be made to write it as a column. Give it an array default where you can, since `store()` never writes arrays. It doesn't write `null` either, unless it is asked to update nulls.
+
+```
+class CTodo extends w2p_Core_BaseObject
+{
+    public $todo_id = null;
+    // ...the table's other columns...
+
+    /** Hours per user, worked out by load(); not a column. */
+    public $todo_hours = array();
+    protected $_derivedProperties = array('todo_hours');
+}
+```
+
+- `CUser::loadFull()` keeps the contact, company and department columns it reads in a protected array and returns them through `__get()`. `$user->contact_email` and `isset($user->contact_email)` work as before, but `get_object_vars()` and `property_exists()` don't see them.
+- `w2p_Output_Email_Template::render($message, $fields)` takes an array of fields as well as an object. To add a value for a template, put it in the array (`$fields = get_object_vars($obj); $fields['forum_name'] = $name;`) instead of setting a new property on the object. Array and object values are skipped, and `null` becomes an empty string.
+- A listener subscribed to an event on every resource (`subscribe($listener, '*', 'postStoreEvent')`) now gets the `w2p_System_Event`, as other listeners do. Before, it got the event's name.
+
+### Custom fields (v5.1)
+
+- Custom field values are escaped wherever the core system prints them, and a web link field only links http, https, ftp and mailto addresses. Markup stored in a value shows as text.
+- Deleting a custom field also deletes the values saved for it and its select options.
