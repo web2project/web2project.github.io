@@ -356,3 +356,37 @@ class CTodo extends w2p_Core_BaseObject
 
 - Custom field values are escaped wherever the core system prints them, and a web link field only links http, https, ftp and mailto addresses. Markup stored in a value shows as text.
 - Deleting a custom field also deletes the values saved for it and its select options.
+
+### w2p_Database_Query (v5.1)
+
+The query class is a new, Clear BSD class in v5.1. It has the same methods and gives the same results for everything the core system does with it. A module may notice these differences:
+
+- `updateArray()` and `updateObject()` run nothing, and return `false`, when the key isn't among the fields written (it's missing, starts with `_`, or is an array or an object) or when there is nothing else to change. Before, the first case updated every row the other conditions allowed, and the second ended in a `count()` TypeError. As before, `updateObject()` writes the key as an integer and `updateArray()` escapes it.
+- `updateArray()` writes `null`, `''` and `false` as SQL `NULL`. Before, it wrote the text `'NULL'`. An empty value for a column that can't be `NULL` now makes the update fail.
+- When the query fails, `loadHashList()`, `loadHash()`, `loadColumn()` and `loadObject()` now do what `loadList()` and `loadResult()` already did: log the failure, tell the user "Some information could not be loaded", clear the query and return their empty value. `loadObject()` also sets the object to `null`. A failed statement no longer stays on the query object for its next use.
+- `loadObject()` given an object runs its query once, not twice.
+- `clear()` also empties the HAVING criteria. `includeCount()` still stays set after `clear()`.
+- `createDatabase()`, `DDcreateTable()` and `DDcreateIndex()` are deprecated. They raise a notice and return `false`; on v5 they always failed, because ADOdb has no data dictionary for mysqli. Use `createTable()` or `createTableIfNotExists()`. They will be removed in v6.0.
+- The SQL is MySQL's whatever the `dbtype` setting says; the Oracle variants are gone.
+- A failed statement's log line names only its table, the id its WHERE clause names, and the kind of error, such as `query failed: todos, id 12: invalid value (1366)`. It no longer contains the SQL.
+
+### Saving with an id that isn't a single value (v5.1)
+
+`store()` refuses an id that is an array or an object, as `bind()` produces from a form posted with `todo_id[]=12`. The save fails as invalid, with a message on the id field, and nothing is written. Before, the update had no condition on the id and changed every row of the table.
+
+### Reporting database errors (v5.1)
+
+Don't show or log `$connection->error()` or `$db->ErrorMsg()`: the database's message can quote the values being saved, such as "Duplicate entry 'alice@example.com'". Use `failureDescription($table, $id)`, which gives the table, the id when you pass a whole number, and the kind of error with its number:
+
+```
+if (!$q->exec()) {
+    $connection = new w2p_Database_Connection($GLOBALS['db']);
+    $AppUI->setMsg($connection->failureDescription('todos', (int) $todo_id), UI_MSG_ERROR);
+}
+```
+
+That shows, for example, "todos, id 12: duplicate value (1062)". It returns an empty string when the last statement didn't fail. `w2p_Database_Connection::errorKind($errno)` gives the kind for an error number. `store()` and `delete()` already log failures this way.
+
+### The database connection runs in UTC (v5.1)
+
+web2project stores dates and times in UTC (`dbfnNowWithTZ()`). The connection now runs in UTC too (`SET SESSION time_zone = '+00:00'`), so `NOW()`, `UNIX_TIMESTAMP()` and `CURRENT_TIMESTAMP` defaults agree with the stored values whatever the server's own time zone is. If your module compared stored times with `NOW()` and corrected for the server's offset, remove the correction. A module that opens its own connection should set the same time zone.
