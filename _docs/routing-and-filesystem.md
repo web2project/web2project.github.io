@@ -50,9 +50,11 @@ Url  | Maps to | Description
 
 #### Autoloader
 
-Web2project implements [PSR-0](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-0.md) from the PHP Framework Interoperability Group therefore all classes are structured as w2p_Namespace_Class with the '.class.php' suffix. For example, the class **w2p_Core_BaseObject** will be found in *classes/w2p/Core/BaseObject.class.php* while **w2p_Database_Query** will be found in *classes/w2p/Database/Query.class.php*.
+Since v5.1, new core classes live in *src/* under the `Web2project\` namespace, one class per file, and Composer's [PSR-4](https://www.php-fig.org/psr/psr-4/) autoloader loads them. For example, the class **Web2project\Security\SecretStore** will be found in *src/Security/SecretStore.php*. Inside a namespaced file, refer to global classes with a leading backslash, such as `\w2p_Core_BaseObject` or `\CProject`.
 
-It is unlikely that you will need to add core classes to web2project but if you follow our naming convention, they will automatically be loaded without any additional effort or configuration.
+The older core classes in *classes/w2p/* use web2project's own underscore-style loader: the class **w2p_Core_BaseObject** will be found in *classes/w2p/Core/BaseObject.class.php* while **w2p_Database_Query** will be found in *classes/w2p/Database/Query.class.php*. Don't add new classes there. In v6.0 they move to *src/* with namespaces (**w2p_Core_BaseObject** becomes **Web2project\Core\BaseObject**), and the old names keep working through 6.x.
+
+Module classes are not affected: they keep the naming described in the next section.
 
 #### Modules
 
