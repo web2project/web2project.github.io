@@ -54,7 +54,7 @@ Then check that `http://{web2project-install}/files/` and `http://{web2project-i
 
 ## Scheduled tasks (cron)
 
-Task reminders, queued email notifications and the modules' maintenance hooks run from `queuescanner.php`. Run it every few minutes, either through the web server:
+Task reminders, queued email notifications, the update check and the modules' maintenance hooks run from `queuescanner.php`. Run it every few minutes, either through the web server:
 
 ```
 */10 * * * * wget -O - -q http://{web2project-install}/queuescanner.php
@@ -82,3 +82,4 @@ Each login is recorded in the access log, which feeds the user list's Online/Off
 * The **server time zone** is set during installation (System Admin → System Configuration → *Server Timezone*).
 * Each user sets their own time zone under *Preferences* in the user menu at the top right.
 * Dates and times are stored in UTC and shown in the user's time zone. Make sure the PHP and database servers keep the correct time.
+* From v5.1, web2project's database connection runs in UTC (`SET SESSION time_zone = '+00:00'`), whatever the database server's own time zone is. In v5.0 a server not set to UTC made session time-outs, "updated in the last N days" filters and task due dates off by its offset from UTC. There is nothing to configure.

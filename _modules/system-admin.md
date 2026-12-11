@@ -27,6 +27,8 @@ The System Admin page is split into these sections:
 
 * System Configuration
 * Reminders that need your attention: *Set the Admin Email Address* while it is still the default, *Apply System Updates* when database updates are waiting, *Select a Timezone* when the server time zone isn't set, and *Upgrade Available!* when a newer release is out
+* From v5.1, the update check's result: when the last check completed, that checks are turned off, or that a newer version is out, with a link to its release notes and a warning when it fixes security problems
+* From v5.1, a warning when the uploaded files in `files/` can be downloaded without logging in; see [Server and Database Configuration](/docs/server-configuration.html#files-and-folders)
 
 **Preferences**
 
@@ -87,11 +89,11 @@ The settings are grouped by area. Hover over the (i) icon next to each setting f
 * **Site Domain**: used to complete e-mail addresses entered without a domain.
 * **Server Timezone**: the time zone of the server itself. Each user also sets their own time zone in *Preferences*.
 * **System Administrator Email Address**: where system messages, such as new sign-up notices, are sent.
-* **Check for Official Updates?**: checks for a newer release and shows *Upgrade Available!* on this page. **Last Check for System Updates** shows when it last checked.
+* **Check for Official Updates?**: checks for a newer release and shows *Upgrade Available!* on this page. **Last Check for System Updates** shows when it last checked. From v5.1 the setting is called **Check for updates and send version information**: the check runs weekly from the cron job, sends the version information listed in [Security Notes](/docs/security-notes.html#the-update-check), and shows its result on the System Admin page instead of in a setting. Untick it to stop every request.
 
 ### Users
 
-* **Activate External User Creation**: shows a sign-up link on the sign-in page. It is on by default; see [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default) before you leave it on.
+* **Activate External User Creation**: shows a sign-up link on the sign-in page. It is on by default in v5.0 and off on new v5.1 installs; see [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default) before you turn it on or leave it on. From v5.1 it no longer affects LDAP and PostNuke logins, which create first-time users either way.
 * **Admin Username**: the login name of the administrative user.
 * **Minimum Password Length** and **Minimum Username Length**.
 
@@ -126,6 +128,8 @@ The settings are grouped by area. Hover over the (i) icon next to each setting f
 * **LDAP Base DN**: the base Distinguished Name for searches.
 * **LDAP User Filter**: how to find a user, for example `(uid=%USERNAME%)`.
 * **LDAP Search User** and **LDAP Search User Password**: the full DN and password of an account that can search the directory.
+
+From v5.1, the **LDAP Search User Password** and **SMTP Password** fields start empty, showing *Unchanged* when a password is stored, instead of one x per character. Leave the field empty to keep the stored password.
 * **Full LDAP Connect String**: if set, overrides most of the settings above.
 * **LDAP also allows standard login**: also accept users who exist only in the web2project database.
 
@@ -235,6 +239,11 @@ The Custom Field Editor lets you add your own fields to Companies, Projects, Tas
 
 The new field appears on that module's add/edit form and view.
 
+From v5.1:
+
+* Values are shown as text: HTML typed into a value is displayed, not run. A *Web Link* field only links http, https, ftp and mailto addresses.
+* Deleting a field (the delete icon in the list) works again, and also deletes the values saved for it and its list options. In v5.0 the delete did nothing.
+
 ## Billing Code Table (billingcode)
 
 <a href="/assets/docs/system-admin/billing_code.png"><img src="/assets/docs/system-admin/thumb-billing_code.png" alt="System Admin: billing codes" /></a>
@@ -247,13 +256,13 @@ Billing codes put a cost on time, mainly when creating a task log. Each code has
 * **Billing Category**: one of the *BudgetCategory* values
 * **Company**: optional; limits the code to one company
 
-Saved codes appear in the task log's cost code drop-down. This page is only linked when *Display Budget Information* is on.
+Saved codes appear in the task log's cost code drop-down. This page is only linked when *Display Budget Information* is on. From v5.1, the company drop-down at the top of the page filters the list; in v5.0 it did nothing.
 
 ## Setup Budgets (budgeting)
 
 <a href="/assets/docs/system-admin/budgeting.png"><img src="/assets/docs/system-admin/thumb-budgeting.png" alt="System Admin: budgeting" /></a>
 
-Sets budget amounts per company, period and billing category. See [Project Budgeting](/docs/project-budgeting.html).
+Sets budget amounts per company, period and billing category. See [Project Budgeting](/docs/project-budgeting.html). In v5.0, editing a budget showed empty start and end dates; v5.1 shows the budget's own.
 
 ## View Modules (modules)
 
@@ -265,6 +274,7 @@ View Modules lists the installed and available modules. From here you can instal
 * Select "visible" or "hidden" to show or hide it in the navigation.
 * Some core modules, such as Reports and Resources, are installed but hidden or disabled by default.
 * Add On modules are uploaded with *Select a module to upload*, if the `modules` folder is writable, or copied into `modules/` by hand. Check them against [Updating Add On Modules for v5.0](/docs/upgrading-modules-to-5.html) first.
+* From v5.1, *install* and *upgrade* first check the requirements the module lists in its `setup.php` (a web2project, PHP, module or library version) and stop when one isn't met. A failed install, upgrade or remove says so ("Module install failed") instead of showing an empty message.
 
 ## User Roles (roles)
 
@@ -323,4 +333,4 @@ Then go to System Admin → System Configuration and set:
   * LDAP Search User Password: the service account's password
   * LDAP User Filter: `sAMAccountName=%USERNAME%`
 
-Now your users can log in with their Active Directory usernames and passwords. The first time someone logs in, web2project creates their user account and contact, with no role; give them a role in User Admin before they can do anything.
+Now your users can log in with their Active Directory usernames and passwords. The first time someone logs in, web2project creates their user account and contact, with no role; give them a role in User Admin before they can do anything. In v5.0 this only worked while *Activate External User Creation* was on; from v5.1 it works either way, so you can leave public sign-up off.

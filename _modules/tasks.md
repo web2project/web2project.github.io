@@ -25,7 +25,7 @@ Tasks define a [Project's](/modules/projects.html) scope and represent the actua
 
 On a project or task page, select "New Task", or choose "New Task" from the "New Item" menu at the top of any page. The top of the form always shows the task's **Name**, **Status**, **Priority**, **Progress** and **Milestone** settings. Below it are four tabs:
 
-* **Details**: the **Task Owner**, **Task Parent**, **Description**, **Task Type**, **Access**, **Department**, **Contacts** and a related **URL**. You can also move the task to another project (**Move to project**) and choose whether other users may add task logs for the assignees (**Allow users to add task logs for others**). For simple task tracking, the only important field is the Description, since it gives the assignees an overview of the work. For more advanced tracking, the parent task matters for how tasks are displayed and for Dynamic (roll-up) Task calculations. When *Display Budget Information* is on, the **Target Budgets** per category and **Total Target Budget** are here too.
+* **Details**: the **Task Owner**, **Task Parent**, **Description**, **Task Type**, **Access**, **Department**, **Contacts** and a related **URL**. You can also move the task to another project (**Move to project**) and choose whether other users may add task logs for the assignees (**Allow users to add task logs for others**). In v5.0, choosing a project in **Move to project** saves the task and moves it, with its subtasks, at once; from v5.1 it moves when you select Save, which asks you to confirm. For simple task tracking, the only important field is the Description, since it gives the assignees an overview of the work. For more advanced tracking, the parent task matters for how tasks are displayed and for Dynamic (roll-up) Task calculations. When *Display Budget Information* is on, the **Target Budgets** per category and **Total Target Budget** are here too.
 * **Dates**: the **Start Date**, **Finish Date** and **Expected Duration**, with a **Calculate** button that works out one from the others using the working days and **Daily Working Hours**. Once set, the task appears on the Calendar. For Dynamic tasks, these dates and the duration come from the child tasks.
 * **Dependencies**: where the advanced project management features start. **Dependency Tracking** makes the start date move as the predecessor tasks move. To choose predecessors, select tasks from **All Tasks** and add them to **Dependencies**. **Set task start date based on dependency** takes the latest end date of all the predecessors as this task's start date. **Dynamic Task** turns this task into a roll-up of the tasks beneath it. **Do not track this task** stops the tasks that depend on this one from moving when its dates change.
 * **Human Resources**: the users who will do the work, each with a percentage of their time. **Notify Assignees of Task by Email** and **Additional Email Comments** control the e-mail sent when you save.
@@ -81,7 +81,7 @@ The links above the list lead to:
 * **my todo**: your own task list (also *My Tasks* in the header)
 * **my pinned tasks** / **all tasks**: only the tasks you have pinned, or everything again
 * **show all tasks** / **show active tasks**: include or leave out inactive tasks
-* **tasks per user**: tasks grouped by assignee
+* **tasks per user**: tasks grouped by assignee. To change the priority of the tasks you tick, choose it in a priority list and select **Set Priority** next to it (v5.1; in v5.0 the change applies as soon as the list changes). From v5.1 this page remembers its own company filter, separately from the Tasks list.
 
 The tasks are grouped under their projects, with subtasks indented below their parents. By default the list has these columns:
 
@@ -106,6 +106,8 @@ Each row is colour-coded by its dates and progress. The key below the list shows
 * **Overdue** (red)
 * **Done** (green)
 * **Inactive** (grey)
+
+From v5.1 the task name also says it in words: a small *Overdue*, *Should have started* or *Inactive* label, and for screen readers the other states too, so the list doesn't rely on colour alone.
 
 ### Viewing a Task (Task View Page)
 
@@ -152,7 +154,9 @@ To keep a copy of a chart, use your browser's *Print → Save as PDF*; v5.0 remo
 
 <a href="/assets/docs/tasks/log.png"><img src="/assets/docs/tasks/thumb-log.png" alt="Tasks: task log" /></a>
 
-Whenever a User wishes to log time against the task, they can open the task and select "New Log" or the Log tab, or select the log icon on a task list. Either route gives a simple form to record the **Date**, **Progress**, **Hours Worked** (with a Start/Stop timer if you want to time the work), a **Billing Code**, a **Summary**, a **Description**, a **Reference** and a **URL**, and to update the **Task end date**. The e-mail options decide who gets the update, as described under Email Notifications above.
+Whenever a User wishes to log time against the task, they can open the task and select "New Log" or the Log tab, or select the log icon on a task list. Either route gives a simple form to record the **Date**, **Progress**, **Hours Worked** (with a Start/Stop timer if you want to time the work), a **Billing Code**, a **Summary**, a **Description**, a **Reference** and a **URL**, and to update the **Task end date**. The e-mail options decide who gets the update, as described under Email Notifications above. From v5.1 the names of the task contacts and project contacts are listed under their boxes, so you can see who will get the e-mail.
+
+When the task allows logs for others, a new log also has a **User** list of you and the task's assignees, to record the time for one of them. In v5.0 this list didn't appear and every log was saved for you.
 
 Once the log is saved, it becomes part of the ongoing project log, appears in many of the reports throughout the system, and is sent to whoever was selected. The percent complete of any parent tasks and of the overall project changes to reflect the new information, so anyone viewing the project immediately sees the updated information.
 

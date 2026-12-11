@@ -35,7 +35,7 @@ The form has the company's **Name**, **Email**, **Phone1**, **Phone2** and **Fax
 
 <a href="/assets/docs/companies/view.png"><img src="/assets/docs/companies/thumb-view.png" alt="Companies: detail view" /></a>
 
-Clicking a company's name opens its page. The top of the page shows the company's details: name, owner, email, phones, fax, address, URL, type, description and custom fields.
+Clicking a company's name opens its page. The top of the page shows the company's details: name, owner, email, phones, fax, address, URL, type, description and custom fields. After the address, a *Map* link opens it in Google Maps in a new window (v5.1; in v5.0 it is a large Google Maps logo, shown even when there is no address).
 
 The buttons at the top add a new contact, project or, when the Departments module is active, department to this company. The links lead back to the list, to editing the company and to deleting it. A company can only be deleted while it has no projects, departments, users or contacts.
 

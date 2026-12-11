@@ -37,7 +37,7 @@ The form has these fields:
 * **Contact Notes**
 * **Private Entry**, to hide the contact from everyone but you
 
-To create a login for an existing contact, open the contact and select "create user".
+To create a login for an existing contact, open the contact and select "create user". In v5.0 this form could edit an existing user instead, the one whose id matched the contact's, so use v5.1 or create the user from User Admin.
 
 #### Importing a vCard
 
@@ -66,6 +66,6 @@ From this page you can:
 1. Use the icons on each card to edit the contact, export it as a vCard, see the projects it is attached to, or open its user account if it has one.
 1. Click a contact's name to open their page.
 
-The contact's page shows all their details and contact methods. The links at the top lead back to the list and let you edit or delete the contact, or view the user account if there is one. A contact that belongs to a user can't be deleted. Tabs from Add On modules, such as the Todos module's list of a contact's todos, appear below the details.
+The contact's page shows all their details and contact methods. After the address, a *Map* link opens it in Google Maps in a new window (v5.1; in v5.0 it is a large Google Maps logo, shown even when there is no address). The links at the top lead back to the list and let you edit or delete the contact, or view the user account if there is one. A contact that belongs to a user can't be deleted. Tabs from Add On modules, such as the Todos module's list of a contact's todos, appear below the details.
 
 *Up to v4, a contact could be e-mailed a private link to fill in their own details (**Awaiting Update**). The feature was removed in v5.0.*

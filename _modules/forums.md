@@ -69,6 +69,8 @@ Open a forum and select “start a new topic”, or open a topic and select “P
 
 Only a message's author and administrators (users with edit rights on System) can edit or delete it. The edit and delete icons only appear on messages you're allowed to change. Edits keep the original author and record you as the editor.
 
+A topic can be read in **Normal**, **Collapsed** or **Single Message at a time** view. From v5.1 you choose one and select *Apply*; in v5.0 the page changes as soon as you click a view.
+
 Forums attached to a project also appear on that project's Forums tab.
 
 {% include icon-info.html %} v5.0 removed the PDF export of forum messages. To keep a copy of a thread, use your browser's *Print → Save as PDF*.

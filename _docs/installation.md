@@ -32,13 +32,14 @@ More detail on each of these is in [Server and Database Configuration](/docs/ser
 1. If the Installer could not create the `config.php` file, copy and paste it to create your own.
 1. Log into your system with the provided username and password.
 1. Change your username and password.
+1. Decide whether people may create their own accounts from the login page (System Admin → System Configuration → *Activate External User Creation*). It is on after a v5.0 install and off after a v5.1 install. See [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default).
 1. Block direct web access to the `files` folder, as described in [Server and Database Configuration](/docs/server-configuration.html#files-and-folders).
 1. Proceed to [Getting Started](/docs/getting-started.html) or the [Frequently Asked Questions](/docs/faq.html) as you need.
 1. Add a cron job to run system maintenance tasks such as sending email notices and task reminders. The easiest approach is to request the URL below via a cron job:
 
 > `wget -O - -q http://{web2project-install}/queuescanner.php`
 
-{% include icon-warn.html %} Uploaded files are stored in the `files` folder inside the web root. From v5.0.1, its `.htaccess` blocks direct downloads on Apache 2.2 and 2.4. On nginx, or on Apache with `AllowOverride None`, add the rule from [Server and Database Configuration](/docs/server-configuration.html#files-and-folders) or anyone can download them without logging in. See [Security Notes](/docs/security-notes.html).
+{% include icon-warn.html %} Uploaded files are stored in the `files` folder inside the web root. From v5.0.1, its `.htaccess` blocks direct downloads on Apache 2.2 and 2.4. From v5.1, the installer's requirements step and the System Admin page warn you when the folder can still be downloaded. On nginx, or on Apache with `AllowOverride None`, add the rule from [Server and Database Configuration](/docs/server-configuration.html#files-and-folders) or anyone can download them without logging in. See [Security Notes](/docs/security-notes.html).
 
 {% include icon-warn.html %} If you run into any problems, we recommend that you resolve the issue and then delete `config.php` and drop the database tables to try again.
 
@@ -77,6 +78,18 @@ v5.0 is a major release. Read this before you upgrade an existing system.
 
 The [v5.0 release notes](/release-notes/5.0.0.html) list every change.
 
+## Upgrading to v5.1
+
+v5.1 is not released yet. These notes describe what it changes for an existing system.
+
+* **Migrations.** *Apply System Updates* runs 079, which adds the table behind the lost password links, and 080, which moves the update check's results out of System Configuration.
+* **Removed modules.** Sites that removed the History, Links or Resources module can upgrade: the migrations that change those tables skip them when they don't exist. Where History is gone, the login name renames from migration 077 can't be recorded.
+* **Public sign-up.** Your *Activate External User Creation* setting is kept. LDAP and PostNuke logins create first-time users whether it is on or off.
+* **Lost passwords.** The lost password form now e-mails a link instead of a new password; see [Security Notes](/docs/security-notes.html#lost-passwords-v51).
+* **The update check** is renamed *Check for updates and send version information* and runs weekly from the cron job; see [Security Notes](/docs/security-notes.html#the-update-check).
+* **Time zones.** The database connection now runs in UTC, which corrects session time-outs and date filters on servers that aren't set to UTC.
+* **Add On modules.** Check them against the [v5.1 changes](/docs/upgrading-modules-to-5.html#changes-in-v51) in the add-on guide.
+
 ## Convert from dotProject
 
 1. Back up your database, the `files` folder, and `includes/config.php`. You can never have too many backups.
@@ -91,5 +104,7 @@ The [v5.0 release notes](/release-notes/5.0.0.html) list every change.
 10. Add a cron job to run system maintenance tasks such as sending email notices, etc. The easiest approach is to request the URL below via a cron job:
 
 > `wget -O - -q http://{web2project-install}/queuescanner.php`
+
+In v5.0.x a conversion stops at migration 075 with "Table 'links' doesn't exist", so convert with v5.1 when it is out. From v5.1, a conversion keeps dotProject's system lookup lists (project statuses, task types, priorities and the others), adds the SmartSearch, History, Reports, ProjectDesigner, Resources and Links modules as a fresh install has them, and starts with public sign-up off. On a site converted with an earlier version, which lacks those modules, install them from System Admin → View Modules.
 
 {% include icon-warn.html %} If you run into any problems, we recommend that you overwrite your new `config.php` with the dotProject version and restore the dotProject database. Then resolve the issue and try again.

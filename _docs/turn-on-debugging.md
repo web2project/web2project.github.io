@@ -26,3 +26,8 @@ To turn off debugging, set display_errors back to zero:
 ```
 ini_set('display_errors', 0);
 ```
+## Database errors
+
+From v5.1, a failed database statement is written to PHP's error log as its table, the record's id and the kind of error, for example `query failed: companies, id 12: invalid value (1366)`. The number is MySQL's error code. The log no longer holds the SQL or the database's own message, because both can contain the values being saved, such as an e-mail address.
+
+To see the statement itself, ask whoever runs the database server to turn on its general or error log for a moment, for example `SET GLOBAL general_log = 'ON';` on MySQL or MariaDB, and turn it off again afterwards.

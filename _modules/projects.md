@@ -27,7 +27,7 @@ Select "Projects" in the navigation and then "New Project", or choose "New Proje
 * Next, assign it to a **Company**, and optionally to one or more departments. For many organizations, all projects will be assigned to the customer's company for easier permissions management, but your organization may have different requirements.
 * A **Parent Project** groups this project under another one. See the [FAQ](/docs/faq.html#how-are-parent-projects-different-from-dynamic-tasks) for how this differs from dynamic tasks.
 * Every project has a **Project Owner**. By default this is the person who created the project, but it can be changed to any active user. Being the owner doesn't confer any special permissions.
-* **Start Date** and **Target Finish Date** set the plan. The **Actual Finish Date** is calculated from the tasks.
+* **Start Date** and **Target Finish Date** set the plan. The **Actual Finish Date** is calculated from the tasks. From v5.1 it shows '-' until the project has dated tasks, on the form as on the project's page; in v5.0 the form showed today's date, marked as late.
 * **Status** decides which tab of the Projects list the project appears on, and tracks the project through its lifetime. **Priority**, **Project Type** and **Active** are also set here; an inactive project drops off the "All Active" tab.
 * **Import tasks from** copies all the tasks of another project, usually a template, into this one. See below.
 * **Contacts** links people from the Contacts module to the project.

@@ -14,11 +14,24 @@ Web2project v5.0 has one layout. The bar across the top has, from left to right,
 The sidebar on the left lists the modules you can use, in up to four groups:
 
 * **Work**: Companies, Projects, Tasks, Calendar, Contacts, Files, Links and the other everyday modules
-* **Tools**: SmartSearch and, when you make them visible, Reports, History and Help
+* **Tools**: Reports, History, Help, SmartSearch and Project Designer, when you make them visible. The *Global Search* box runs SmartSearch whether it is listed or not.
 * **Modules**: any Add On modules you have installed
 * **Administration**: User Admin and System Admin
 
 Which modules appear depends on your permissions and on which modules are active (System Admin → View Modules).
+
+On a wide screen the sidebar button shrinks the sidebar to icons; from v5.1 each icon shows its module's name in a tooltip when you point at it or reach it with the Tab key. On a narrow screen the sidebar slides in from the left, and from v5.1 it has the *Global Search* box at the top, since the bar has no room for it.
+
+### Pages, forms and filters
+
+These work the same way throughout. The ones marked (v5.1) are new in v5.1.
+
+* **Filters** at the top of a list apply as soon as you choose with the mouse or a finger. With the keyboard, use the arrow keys to choose and press Enter, or move on with Tab, to apply it (v5.1). Groups of checkboxes, such as the Show options on *My Tasks*, have an *Apply* button (v5.1).
+* **Required fields** are marked with an asterisk, explained by "* Required field" at the top of the form (v5.1). When a save fails, the message names the field, for example "Name is required." (v5.1).
+* **Delete** sits on its own at the bottom right of a record, below its details and away from the other buttons (v5.1).
+* **Tooltips**, such as the (i) icons in System Configuration and the details of a calendar item, open when you point at them or reach them with the Tab key, and Escape closes them (v5.1).
+* **Keyboard and screen readers:** the first Tab stop on every page is *Skip to content*, and each page's title names the page, the record and the tab, for example "View Project: Website Redesign - Tasks" (v5.1). Links that open a new window say so to screen readers.
+* **Less motion:** when your operating system is set to reduce motion, the sidebar and the page don't animate (v5.1).
 
 ### The Admin Account
 

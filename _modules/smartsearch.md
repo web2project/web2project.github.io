@@ -15,13 +15,13 @@ module_download: https://github.com/web2project/web2project/releases
 
 ## Module Overview
 
-The SmartSearch Module in web2project allows you to perform global searches for data throughout the system. It appears in the sidebar under *Tools*, and you can also reach it through the Global Search box in the bar at the top of every page.
+The SmartSearch Module in web2project allows you to perform global searches for data throughout the system. You reach it through the Global Search box in the bar at the top of every page; on a phone-sized screen the box is at the top of the sidebar (v5.1). Since v5.0 SmartSearch itself is hidden from the sidebar.
 
 ### To View The SmartSearch Module
 
 At the top of every page in web2project you’ll notice a text box called “Global Search”. When you type data into this text box and hit enter or return the SmartSearch begins to function and will display your results within the module itself.
 
-If you'd rather not show SmartSearch in the sidebar, set it to “hidden” under System Admin → View Modules; the Global Search box keeps working.
+To list SmartSearch in the sidebar as well, under *Tools*, set it to “visible” under System Admin → View Modules.
 
 SmartSearch, and the search boxes on the Companies, Contacts, Departments, Links, Tasks and User Admin lists, look for exactly what you type. The characters `%` and `_` match themselves; they aren't wildcards.
 

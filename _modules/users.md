@@ -79,7 +79,7 @@ Department | The User's department
 
 Inactive users are users who do not have a Role assigned to them. When a person signs up from the login page they start here, and the system administrator receives an e-mail asking them to assign a Role. A login name chosen at sign-up may only contain letters and digits, must be at least the *Minimum Username Length* (System Admin → System Configuration) and is stored in lower case. New LDAP users also start here.
 
-{% include icon-warn.html %} Public sign-up is on by default. It has bot protection but no captcha; see [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default) before you leave it on.
+{% include icon-warn.html %} Public sign-up is on by default in v5.0, and off on new v5.1 installs. It has bot protection but no captcha; see [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default) before you turn it on or leave it on.
 
 #### User Log
 
@@ -95,11 +95,11 @@ The Active Sessions tab lists everyone logged in now, with their Login Name, Rea
 
 ### Add/Edit User
 
-To add a new user, select the “New user” button on the User Admin page, as described above. Keep in mind that, unless you turn off *Activate External User Creation*, people can register themselves from the login page.
+To add a new user, select the “New user” button on the User Admin page, as described above. Keep in mind that, while *Activate External User Creation* is on, people can register themselves from the login page.
 
 To edit a user, select the edit icon in the list or “edit this user” on the User's page. The edit form has the same fields as the new user form, without the password and role fields. The login name can't be changed here either.
 
-Passwords aren't changed on this form. Instead, open the User's page and select “change password” at the top; a small window lets you set a new password. Users change their own password the same way from *My Info* in the user menu. A user who has forgotten their password can use the lost password link on the login page.
+Passwords aren't changed on this form. Instead, open the User's page and select “change password” at the top; a small window lets you set a new password. Users change their own password the same way from *My Info* in the user menu. A user who has forgotten their password can use the lost password link on the login page. In v5.0 it e-mails them a new password. From v5.1 it e-mails a link instead: they open it within an hour, type a new password twice, and their other sessions end. See [Security Notes](/docs/security-notes.html#lost-passwords-v51).
 
 ### View a User
 
@@ -107,7 +107,7 @@ Passwords aren't changed on this form. Instead, open the User's page and select 
 
 Click the User's login name in User Admin to open their page. The links at the top lead back to the user list and let you change the password, edit the user, edit their contact record, edit their preferences or delete the user.
 
-The page shows the User's details: Username, Real Name, User Type, Company, Department, Phone, Email, Address, Birthday, their other contact methods and their Email Signature. It also shows their **Calendar Feed**, a private link that calendar applications such as Google Calendar, Apple Calendar or Outlook can subscribe to. If the link has been shared by mistake, select “regenerate feed url” to replace it.
+The page shows the User's details: Username, Real Name, User Type, Company, Department, Phone, Email, Address, Birthday, their other contact methods and their Email Signature. After the address, a *Map* link opens it in Google Maps in a new window (v5.1; in v5.0 it is a large Google Maps logo, shown even when there is no address). It also shows their **Calendar Feed**, a private link that calendar applications such as Google Calendar, Apple Calendar or Outlook can subscribe to. If the link has been shared by mistake, select “regenerate feed url” to replace it.
 
 Below that are the tabs:
 
@@ -121,3 +121,5 @@ Below that are the tabs:
 <a href="/assets/docs/users/user_prefs.png"><img src="/assets/docs/users/thumb-user_prefs.png" alt="Users: user preferences" /></a>
 
 Each User's preferences override the [Default User Preferences](/modules/system-admin.html). To change them for a User, select “edit preferences” on the User's page. Users change their own under *Preferences* in the user menu.
+
+You can always edit your own preferences. Another User's need access to the System Admin module and edit rights on that User; the defaults need edit rights on System. From v5.1, “edit preferences” only appears when you can use it; in v5.0 it could lead to Access Denied.

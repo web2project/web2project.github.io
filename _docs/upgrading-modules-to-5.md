@@ -166,7 +166,7 @@ The w2p-snowball and wps-redmond themes, the per-user "User Interface Style" pre
 
 - Templates still resolve in two steps: `style/bootstrap/<template>.php` first, then `style/_common/<template>.php`. Put your module's HTML in templates and include them with `$AppUI->getTheme()->resolveTemplate('yourmodule/view')`.
 - The core pages no longer use tables for layout. `w2p_Theme_TitleBlock` and `w2p_Theme_TabBox` render Bootstrap markup, and the theme maps the existing class names (`std`, `tbl`, `list`, `button`, `addedit` and others) onto Bootstrap styles. Use Bootstrap's own classes (`d-flex`, `btn btn-primary btn-sm`, `form-control`) for new markup.
-- jQuery 1.7 and tipTip are still loaded on every page.
+- jQuery 1.7 is still loaded on every page. tipTip was too, until v5.1 replaced it with Bootstrap tooltips (see [Tooltips](#tooltips-v51)).
 
 ### PDF output is gone
 
@@ -214,7 +214,7 @@ echo htmlspecialchars($todo->todo_title, ENT_QUOTES, 'UTF-8');
 
 The core list and view helpers (`w2p_Output_HTMLHelper`, `w2p_Output_ListTable` and the view helper) now escape object names, owner names and project colours themselves. If your module put markup into a value that one of them prints, it now shows as text.
 
-`w2PtoolTip($header, $tip)` builds a native `title=""` tooltip, which browsers show as plain text. Markup in the tip is turned into lines of text (a line per `<br>`, `<div>`, `<p>` or `<li>`, and "Label: value" for `<dt>`/`<dd>`), and the header is used as plain text.
+`w2PtoolTip($header, $tip)` builds a `title=""` tooltip, shown as plain text (from v5.1, as a Bootstrap tooltip set as text). Markup in the tip is turned into lines of text (a line per `<br>`, `<div>`, `<p>` or `<li>`, and "Label: value" for `<dt>`/`<dd>`), and the header is used as plain text.
 
 ### Search terms and sort orders
 
@@ -390,3 +390,85 @@ That shows, for example, "todos, id 12: duplicate value (1062)". It returns an e
 ### The database connection runs in UTC (v5.1)
 
 web2project stores dates and times in UTC (`dbfnNowWithTZ()`). The connection now runs in UTC too (`SET SESSION time_zone = '+00:00'`), so `NOW()`, `UNIX_TIMESTAMP()` and `CURRENT_TIMESTAMP` defaults agree with the stored values whatever the server's own time zone is. If your module compared stored times with `NOW()` and corrected for the server's offset, remove the correction. A module that opens its own connection should set the same time zone.
+
+### addField() and alterField() are no longer deprecated (v5.1)
+
+`w2p_Database_Query::addField($name, $definition)` and `alterField($name, $definition)` add an `ADD` or `CHANGE` clause to the `ALTER TABLE` that `alterTable()` starts. They raised "deprecated in v3.0" notices with no replacement; from v5.1 they don't, so use them in `upgrade()`:
+
+```
+$q = new w2p_Database_Query();
+$q->alterTable('todos');
+$q->addField('todo_reference', 'varchar(64) NOT NULL DEFAULT ""');
+$q->exec();
+```
+
+`dropField()`, `addIndex()`, `addPrimary()`, `dropIndex()` and `dropPrimary()` are still deprecated.
+
+### Labels, required fields and autocomplete (v5.1)
+
+- `addLabel($label, $fieldName)` and `showLabel($label, $fieldName)` on the form and view helpers take the field's name as a second argument and write `for="..."`, so the label names the field for screen readers and clicking it moves to the field. `FormHelper::addField()` gives text fields, text areas and the URL, birthday and private fields their name as their id, unless you pass one. Pass the name for every label that sits next to a control, and give hand-written controls a matching id.
+- `$form->setRequired(array('todo_title', 'todo_project'))` marks fields the form won't save without: their labels get an asterisk and their controls `aria-required="true"`. Call `$form->showRequiredLegend()` at the top of the form to print "* Required field". It doesn't validate anything; your checks and `isValid()` still do.
+- `$form->setAutocomplete(array('contact_email' => 'email'))` adds `autocomplete` tokens, for forms about the user's own details.
+- A class you pass to `addField()` is added to the field's own class instead of producing a second `class` attribute, and select fields keep the options you pass.
+
+### Validation messages (v5.1)
+
+`isValid()` errors in the core classes now read like "Name is required." instead of "CTodo::store-check failed - todo name is not set", and are keyed by the column, so a form can find the field. Use the protected `fieldError($field, $message, $label)` in your own `isValid()`:
+
+```
+if ('' == trim($this->todo_title)) {
+    $this->fieldError('todo_title', 'fieldRequired', 'Title');
+}
+```
+
+`$message` is a locale key with `%s` for the label: `fieldRequired`, `fieldInvalid`, `fieldInUse`, `fieldTooLong`, `fieldUrlScheme`, `fieldHexColour`, `fieldPositive` and others in `locales/en/common.inc`. `getFailure()` returns, besides `FAILURE_NOT_FOUND` and `FAILURE_FORBIDDEN`, `FAILURE_INVALID` (isValid() failed), `FAILURE_CONFLICT` (dependent records, or a duplicate value) and `FAILURE_DATABASE` (the query failed). `store()` checks `canEdit()` or `canCreate()` before any pre-save event or hook runs, so a refused save changes nothing; to say why you refused, record it in your override with `$this->fail(self::FAILURE_FORBIDDEN, 'todo_owner', $message)`.
+
+### Filters and selects (v5.1)
+
+A select, radio button or checkbox that submits its form when it changes acts at the first arrow key or Space press for keyboard users. The core lists no longer do that:
+
+- Add `data-w2p-autosubmit` to a filter select. The theme submits its form at once for a mouse or touch choice, and on Enter or when focus leaves for a keyboard change. `addFilterCell()` does this for you.
+- Give checkbox and radio groups an *Apply* button, and anything that changes data a button of its own.
+- `addFilterCell()` and `addSearchCell()` add one cell with the field inside its `<label>`. If you build filter cells yourself, wrap the field in its label the same way. `show()` now writes the title block's cells left to right as they appear; the first cell you add is still the rightmost one.
+
+### Tooltips (v5.1)
+
+The theme turns every `span[title]` into a Bootstrap tooltip, set as text, never as markup. It opens on hover and when the link or control around it gets focus; a span with neither becomes focusable itself; Escape closes it. `lib/jquery/jquery.tipTip.js` is no longer loaded. If your page adds rows after it loads, call `w2pTooltips()` afterwards; the old name, `w2pTipTip()`, still works.
+
+### Names for images, links and columns (v5.1)
+
+- `w2PshowImage()` uses the title as the image's alt text when you give no alt. An icon-only link needs a name: an alt on its image, or an `aria-label` on the link.
+- `w2PpriorityIcon($priority, $sysval)` returns the priority arrow with its level as text, such as "Priority: high".
+- `w2p_column_title($name)` prints a column title, and gives P, U and Ref their full word. `ListTable` uses it, names icon columns and gives an untitled column a visually hidden name from its field.
+- `w2p_Theme_TitleBlock::setObjectName($name)` names the record in the page's `<title>`, for example "View Todo: Order cabinets - web2Project".
+
+### Links that open a new window (v5.1)
+
+Put `w2p_new_window_note()` inside a link with `target="_blank"`, after its text: it adds a visually hidden "(opens in a new window)". For a button, start its `aria-label` with its visible text and add `w2p_new_window_text()`. Links from `w2p_url()` and `w2p_textarea()` already have it, and `rel="noopener"`.
+
+### Text width and status colours (v5.1)
+
+- `.w2p-prose`, `.w2p-description` and `.w2p-details > dd` wrap at about 77 characters a line. Put long text such as descriptions in one of them.
+- For status text, use the classes instead of inline colours, which fail the contrast minimum: `w2p-late`, `w2p-on-time`, `w2p-text-danger`, `w2p-text-success` and `w2p-text-muted`.
+- `bestColor()` picks the text colour with the higher WCAG contrast against a project colour; `w2PrelativeLuminance($colour)` is new.
+
+### Removed scripts and pages (v5.1)
+
+- The hidden `thread` and `thread2` frames, and `modules/public/date_format.php` behind them, are gone. A module that loaded pages into `thread` needs a frame of its own.
+- `testURL()` is gone from the company, department and link forms (with `modules/companies/addedit.js` and `modules/links/addedit.js`). The `[test]` link after a URL field from `FormHelper` is handled by the theme for every form.
+- `popCalendar()` and `setCalendar()` (tasks' `viewgantt.php`) and `popEmailContacts()`, `setEmailContacts()` and `emailNumericCompare()` (tasks' `view.js`) are gone; nothing called them.
+- Pages no longer put the cursor in the first text field on load, except add/edit pages (`a=addedit...`).
+
+### Module requirements (v5.1)
+
+System Admin checks the `requirements` in your `setup.php` `$config` before it installs or upgrades the module, through the new public `meetsRequirements()`, so `install()` and `upgrade()` don't have to. Override `_meetsRequirements()` rather than the deprecated `_checkRequirements()`. When `install()`, `upgrade()` or `remove()` returns false without an error, the page says "Module install failed" (or upgrade, remove).
+
+### Addresses (v5.1)
+
+`w2p_Output_HTML_ViewHelper::showAddress($prefix, $object)` prints the address with a small *Map* link to Google Maps, and nothing at all when the address is empty. `addAddress()` returns the same markup.
+
+### Other changes (v5.1)
+
+- `w2p_Output_EmailManager::notifyPasswordReset()` is deprecated in favour of `notifyPasswordResetLink()`; the lost password form now sends a link.
+- These methods lost the default values on parameters that come before required ones, which PHP 8 ignored anyway: `w2p_Database_Connection::connect()`, `CDepartment::loadOtherDepts()`, `getContactList()` and `getDepartmentList()`, `CProject::getContacts()`, `getForums()` and `getTaskLogs()`, `CTask_Log::updateTaskSummary()`, `CTask::getTaskDepartments()`, `getContacts()`, `getTaskContacts()` and `remind()`, and `CFile_Folder::getFileCountByFolder()`. Pass every argument.
+- `CUser::storeFromDirectory()` and `CContact::storeFromDirectory()` create a user or contact that a directory (LDAP, PostNuke) has verified, whatever the public sign-up setting.
