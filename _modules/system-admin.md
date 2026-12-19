@@ -28,6 +28,7 @@ The System Admin page is split into these sections:
 * System Configuration
 * Reminders that need your attention: *Set the Admin Email Address* while it is still the default, *Apply System Updates* when database updates are waiting, *Select a Timezone* when the server time zone isn't set, and *Upgrade Available!* when a newer release is out
 * From v5.1, the update check's result: when the last check completed, that checks are turned off, or that a newer version is out, with a link to its release notes and a warning when it fixes security problems
+* From v5.1, how many event queue entries are dead, when any are; see [Event Queue](#event-queue)
 * From v5.1, a warning when the uploaded files in `files/` can be downloaded without logging in; see [Server and Database Configuration](/docs/server-configuration.html#files-and-folders)
 
 **Preferences**
@@ -50,6 +51,7 @@ The System Admin page is split into these sections:
 * User Roles
 * Users Permissions Information
 * PHP Info
+* From v5.1, Event Queue
 
 **Budgeting Setup** (only when *Display Budget Information* is on)
 
@@ -312,6 +314,14 @@ When you visit the page and select a filter it will display a table.
 **Field** | User ID | User | User Name | Module | Item | Item Name | Action | Allow | ACL_ID
 ----- | ----- | -----
 **Description** | Automatic ID by System | Login ID | Actual Name | Name of Module | ID If Applicable | Name of Item | See Permissions | Allow(1) Deny (0) | ID of the ACL
+
+## Event Queue (event_queue) {#event-queue}
+
+The event queue holds work that runs later: queued e-mail, task reminders and Add On modules' scheduled jobs. `queuescanner.php` (from cron) or the session clean-up runs whatever is due. From v5.1, an entry whose run fails waits longer before each new try, and after eight failed runs, or at once when the code it calls no longer exists (a removed Add On module, say), it is marked dead and no longer runs.
+
+*Event Queue*, under Administration, lists the dead entries: when each was due, its module and type, the code it calls, how many runs failed and the last error. What an entry holds, such as a queued message, is never shown. *Retry* puts an entry back in the queue to run at the next scan, with its failure count reset; *Delete* removes it after you confirm. When any entries are dead, System Status shows how many, with a link to the page.
+
+Fix the cause before you retry: an entry whose code still doesn't exist is marked dead again at the next scan.
 
 ## Configure web2project to use Active Directory accounts
 
