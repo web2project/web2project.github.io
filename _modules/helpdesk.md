@@ -8,7 +8,7 @@ module_name: Helpdesk Module
 module_path: helpdesk
 module_creator: the dotProject Help Desk contributors
 module_devs: CaseySoftware, LLC
-module_version: 5.0
+module_version: 5.0.1
 module_source: https://github.com/web2project/modules-helpdesk
 module_download: https://github.com/web2project/modules-helpdesk/archive/master.zip
 ---
@@ -45,7 +45,7 @@ Tickets show a number made from the title prefix setting and the ticket id, for 
 
 ## Requirements
 
-Version 5.0 needs web2project 5.0 or later and PHP 8.3 or later. The installer checks both. Version 0.8 is for web2project 3.x and 4.x and doesn't run on 5.0.
+Version 5.0.x needs web2project 5.0 or later and PHP 8.3 or later. The installer checks both. Version 0.8 is for web2project 3.x and 4.x and doesn't run on 5.0.
 
 ## Installation
 
@@ -109,6 +109,12 @@ Versions 0.3 to 0.8 are upgraded in place, and the upgrade can be run again safe
 Version 5.0 stores every ticket date in UTC and shows it in each user's time zone. The upgrade converts existing deadlines and history from the system time zone (System Admin › System Configuration), so check that setting before you upgrade.
 
 ## Release Notes
+
+### 5.0.1
+
+* **Installs on web2project 5.1.** On 5.1.0-rc1, installing 5.0 left out the `task_log` and `files` columns, so ticket logs couldn't be saved. If you installed 5.0 there, replace the module folder (keep your `config.php`) and click **upgrade** on the View Modules page to add them.
+* **Delete** is at the bottom right of a ticket on web2project 5.1 and later, as on the core pages.
+* No PHP warning when a requestor from outside the host company creates a ticket.
 
 ### 5.0
 
