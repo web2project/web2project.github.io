@@ -13,13 +13,19 @@ module_source: https://github.com/web2project/modules-holiday
 module_download: https://github.com/web2project/modules-holiday/archive/holiday-v1.1.zip
 ---
 
+<div class="warning">
+    <strong>Not for web2project 5.x.</strong> Holiday 1.1 is for web2project 4.x. Don't install it on 5.x: it doesn't load there, and while it is active, calendars, task saves and cost reports fail with a fatal error (<a href="https://github.com/web2project/modules-holiday/issues/2">modules-holiday#2</a>). Its features are being rebuilt in core as the working calendar: company holidays are planned for 5.3, public holidays for 5.3 or 5.4, and time away from people's calendars for 5.4. See <a href="https://github.com/orgs/web2project/discussions/646">Discussion #646</a>.
+</div>
+
+The rest of this page describes version 1.1 on web2project 4.x.
+
 ## Module Overview
 
 This module allows you to set the working time of your company and your users based on standard calendar for your country and your region.
 
 This module integrates the [PEAR Date_Holidays package library](http://pear.php.net/package/Date_Holidays/) for calculating public holidays.
 
-## INSTALLATION
+## INSTALLATION (web2project 4.x only)
 
 1. To install this module, please follow the standard module installation procedure. Download the latest version from the [modules-holiday repository](https://github.com/web2project/modules-holiday) and unzip this directory into your web2project/modules directory.
 1. Select to System Admin -> View Modules and you should see "holiday" near the bottom of the list.
