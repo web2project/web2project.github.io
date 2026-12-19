@@ -14,10 +14,8 @@ module_download: https://github.com/web2project/modules-holiday/archive/holiday-
 ---
 
 <div class="warning">
-    <strong>Not for web2project 5.x.</strong> Holiday 1.1 is for web2project 4.x. Don't install it on 5.x: it doesn't load there, and while it is active, calendars, task saves and cost reports fail with a fatal error (<a href="https://github.com/web2project/modules-holiday/issues/2">modules-holiday#2</a>). Its features are being rebuilt in core as the working calendar: company holidays are planned for 5.3, public holidays for 5.3 or 5.4, and time away from people's calendars for 5.4. See <a href="https://github.com/orgs/web2project/discussions/646">Discussion #646</a>.
+    <strong>Deprecated.</strong> This module is no longer compatible with web2project (5.x). Its concepts (company and public holidays, and people's time away) are being merged into web2project core as the working calendar. See <a href="https://github.com/orgs/web2project/discussions/646">Discussion #646</a>.
 </div>
-
-The rest of this page describes version 1.1 on web2project 4.x.
 
 ## Module Overview
 
