@@ -164,7 +164,7 @@ This is a gate and not a replacement for your own checks. Keep calling `canEdit(
 
 The w2p-snowball and wps-redmond themes, the per-user "User Interface Style" preference and the system `host_style` setting are gone. The interface style is always `bootstrap` (the `W2P_UISTYLE` constant in `base.php`).
 
-- Templates still resolve in two steps: `style/bootstrap/<template>.php` first, then `style/_common/<template>.php`. Put your module's HTML in templates and include them with `$AppUI->getTheme()->resolveTemplate('yourmodule/view')`.
+- Put your module's HTML in templates and include them with `$AppUI->getTheme()->resolveTemplate('yourmodule/view')`. In v5.0 that looks in `style/bootstrap/` and then `style/_common/`; from v5.1 it also finds templates in your module's own `templates/` folder (see [Templates in your module](#module-templates-v51)).
 - The core pages no longer use tables for layout. `w2p_Theme_TitleBlock` and `w2p_Theme_TabBox` render Bootstrap markup, and the theme maps the existing class names (`std`, `tbl`, `list`, `button`, `addedit` and others) onto Bootstrap styles. Use Bootstrap's own classes (`d-flex`, `btn btn-primary btn-sm`, `form-control`) for new markup.
 - jQuery 1.7 is still loaded on every page. tipTip was too, until v5.1 replaced it with Bootstrap tooltips (see [Tooltips](#tooltips-v51)).
 
@@ -328,7 +328,36 @@ DEALLOCATE PREPARE w2p_stmt;
 
 ### The old web2project theme is gone (v5.1)
 
-`style/web2project` now holds only its `images/` folder, which the core system and Add On modules still load images from: `w2PfindImage()` looks in the active theme first, then there. The theme's header, footer, sign-in pages, `main.css` and `overrides.php` are removed. Templates resolve from `style/bootstrap` and then `style/_common`, so don't link to anything else under `style/web2project`.
+`style/web2project` now holds only its `images/` folder, which the core system and Add On modules still load images from: `w2PfindImage()` looks in the active theme first, then there. The theme's header, footer, sign-in pages, `main.css` and `overrides.php` are removed. Templates resolve from `style/bootstrap`, then a module's own `templates/` folder, then `style/_common`, so don't link to anything else under `style/web2project`.
+
+### Templates in your module (v5.1) {#module-templates-v51}
+
+An Add On module can ship its templates in its own folder. `$AppUI->getTheme()->resolveTemplate('yourmodule/view')` looks in three places and uses the first file it finds:
+
+1. `style/bootstrap/yourmodule/view.php`, a theme override
+2. `modules/yourmodule/templates/view.php`, shipped with your module
+3. `style/_common/yourmodule/view.php`
+
+The part of the name before the first `/` is the module's folder, and the rest can include subfolders: `yourmodule/tabs/notes` is `modules/yourmodule/templates/tabs/notes.php`. A name with no `/`, such as `list`, skips the module step. A name can hold only letters, digits, `_` and `-` between single slashes; anything else, such as `..` or a `.php` extension, throws an `InvalidArgumentException`.
+
+The template runs inside the page that includes it and sees that page's variables. Start every template with the same check as your other pages, so that a request straight to the file stops. The core templates in `style/_common/` have it from v5.1.
+
+```
+<?php
+if (!defined('W2P_BASE_DIR')) {
+    die('You should not access this file directly.');
+}
+```
+
+v5.0 doesn't look in `modules/`. To keep supporting it, fall back to your own copy:
+
+```
+$template = $AppUI->getTheme()->resolveTemplate('yourmodule/view');
+if (!file_exists($template)) {
+    $template = W2P_BASE_DIR . '/modules/yourmodule/templates/view.php';
+}
+include $template;
+```
 
 ### PHP 8.2: declare every property (v5.1)
 

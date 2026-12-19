@@ -86,7 +86,7 @@ v5.0 removed the built-in PDF output. Open the report or chart and use your brow
 
 ### How can I customize web2project to match my organization’s theme/style?
 
-Since v5.0, web2project has a single Bootstrap 5.3 theme in `style/bootstrap`. The most commonly changed parts are there: the header and navigation (`header.php`), the footer (`footer.php`), the sign-in page (`login.php`) and the colours and styles (`main.css`). Every other page template lives in `style/_common`; to change one, copy it to the same path under `style/bootstrap` and edit the copy, because web2project uses the `style/bootstrap` version first.
+Since v5.0, web2project has a single Bootstrap 5.3 theme in `style/bootstrap`. The most commonly changed parts are there: the header and navigation (`header.php`), the footer (`footer.php`), the sign-in page (`login.php`) and the colours and styles (`main.css`). Every other page template lives in `style/_common`; to change one, copy it to the same path under `style/bootstrap` and edit the copy, because web2project uses the `style/bootstrap` version first. That works for an Add On module's templates (in its `templates/` folder) too, from v5.1.
 
 Upgrades replace both folders, so keep a copy of your changes and re-apply them after each upgrade.
 
