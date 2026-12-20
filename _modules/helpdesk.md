@@ -115,6 +115,9 @@ Version 5.0 stores every ticket date in UTC and shows it in each user's time zon
 * **Installs on web2project 5.1.** On 5.1.0-rc1, installing 5.0 left out the `task_log` and `files` columns, so ticket logs couldn't be saved. If you installed 5.0 there, replace the module folder (keep your `config.php`) and click **upgrade** on the View Modules page to add them.
 * **Delete** is at the bottom right of a ticket on web2project 5.1 and later, as on the core pages.
 * No PHP warning when a requestor from outside the host company creates a ticket.
+* **Bootstrap pages** ([#39](https://github.com/web2project/modules-helpdesk/issues/39)): no layout tables; the lists, filters and forms work on a phone, and every label points at its field. The pages' HTML is in templates in `modules/helpdesk/templates/`; on web2project 5.1 a theme can override one in `style/bootstrap/helpdesk/`.
+* Watched Tickets shows each ticket's assignee (it showed the watcher), and only the tickets you may still see. Assignee, watcher and user names are escaped.
+* The Help Desk list report includes tickets whose requestor or assignee isn't a user, and its period buttons work. The hours report's project filter works.
 
 ### 5.0
 
@@ -148,6 +151,5 @@ Version 5.0 stores every ticket date in UTC and shows it in each user's time zon
 
 Report bugs and requests at [github.com/web2project/modules-helpdesk/issues](https://github.com/web2project/modules-helpdesk/issues).
 
-* The pages still use the older table layout in 5.0.1. The port to Bootstrap templates ([#39](https://github.com/web2project/modules-helpdesk/issues/39)) is done and comes with the next release. Its templates are in `modules/helpdesk/templates/`, and on web2project 5.1 a theme can override one in `style/bootstrap/helpdesk/`.
 * Settings live in `modules/helpdesk/config.php`, so that file must stay writable and should be kept when you replace the module folder.
 * Ticket logs are stored in web2project's `task_log` table with no task (`task_log_task = 0`).
