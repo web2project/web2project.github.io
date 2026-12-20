@@ -10,7 +10,7 @@ module_creator: the dotProject Help Desk contributors
 module_devs: CaseySoftware, LLC
 module_version: 5.0.1
 module_source: https://github.com/web2project/modules-helpdesk
-module_download: https://github.com/web2project/modules-helpdesk/archive/master.zip
+module_download: https://github.com/web2project/modules-helpdesk/releases/tag/v5.0.1
 ---
 
 ## Module Overview
@@ -148,6 +148,6 @@ Version 5.0 stores every ticket date in UTC and shows it in each user's time zon
 
 Report bugs and requests at [github.com/web2project/modules-helpdesk/issues](https://github.com/web2project/modules-helpdesk/issues).
 
-* The pages still use the older table layout rather than Bootstrap templates ([#39](https://github.com/web2project/modules-helpdesk/issues/39)). This waits on web2project finding templates shipped inside a module ([web2project#551](https://github.com/web2project/web2project/issues/551)).
+* The pages still use the older table layout in 5.0.1. The port to Bootstrap templates ([#39](https://github.com/web2project/modules-helpdesk/issues/39)) is done and comes with the next release. Its templates are in `modules/helpdesk/templates/`, and on web2project 5.1 a theme can override one in `style/bootstrap/helpdesk/`.
 * Settings live in `modules/helpdesk/config.php`, so that file must stay writable and should be kept when you replace the module folder.
 * Ticket logs are stored in web2project's `task_log` table with no task (`task_log_task = 0`).
