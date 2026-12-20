@@ -125,15 +125,17 @@ The settings are grouped by area. Hover over the (i) icon next to each setting f
 
 ### LDAP Settings
 
-* **LDAP Host** and **LDAP Port** (389 by default).
+* **LDAP Host** and **LDAP Port** (389 by default). From v5.1, LDAP Host can also be a URI such as `ldaps://ldap.example.com:636`, which is used as it is; list several hosts or URIs separated by spaces.
 * **LDAP Version**: leave at 3 unless your server needs otherwise.
 * **LDAP Base DN**: the base Distinguished Name for searches.
 * **LDAP User Filter**: how to find a user, for example `(uid=%USERNAME%)`.
 * **LDAP Search User** and **LDAP Search User Password**: the full DN and password of an account that can search the directory.
 
 From v5.1, the **LDAP Search User Password** and **SMTP Password** fields start empty, showing *Unchanged* when a password is stored, instead of one x per character. Leave the field empty to keep the stored password.
-* **Full LDAP Connect String**: if set, overrides most of the settings above.
+* **Role for New LDAP Users** (v5.1): the role a user gets when their first LDAP sign-in creates their account. With *None (an administrator adds one)*, the default, they can't sign in until an administrator adds a role, as before v5.1; with any other role, their first sign-in works. The role is added only when the account is created, never at a later sign-in, so removing a user's roles still sticks. Administrator isn't offered.
 * **LDAP also allows standard login**: also accept users who exist only in the web2project database.
+
+v5.1 removes the **Full LDAP Connect String** setting, which had done nothing since web2Project 3.0. To connect to a particular server URI, put it in LDAP Host.
 
 See [Active Directory](#configure-web2project-to-use-active-directory-accounts) below for a worked example.
 
@@ -197,9 +199,8 @@ These are the preferences new users start with. Changing them doesn't change exi
 * Task Log Email Defaults: which boxes (Email Assignees, Email Task Contacts, Email Project Contacts) start ticked on a new task log
 * Task Log Email Subject
 * Task Log Email Recording Method: for example *Append to Log*
-* Show Parent Tasks Expanded by Default
 
-v5.0 removed the "User Interface Style" preference, because there is now only one theme.
+v5.0 removed the "User Interface Style" preference, because there is now only one theme. v5.1 removes "Show Parent Tasks Expanded by Default", which was saved but never changed the task list. Saving the preferences page also no longer resets the Task Log Email Defaults boxes.
 
 ## System Lookup Keys (keys)
 
@@ -342,5 +343,6 @@ Then go to System Admin → System Configuration and set:
   * LDAP Search User: the full path to the service account, for example `CN=project,CN=Users,DC=peanutbutter,DC=com`. Use OU for an organizational unit and CN for a container; CN=Users is the default "Users" folder created when you install Active Directory.
   * LDAP Search User Password: the service account's password
   * LDAP User Filter: `sAMAccountName=%USERNAME%`
+  * Role for New LDAP Users (v5.1): the role new users should start with, for example Project worker
 
-Now your users can log in with their Active Directory usernames and passwords. The first time someone logs in, web2project creates their user account and contact, with no role; give them a role in User Admin before they can do anything. In v5.0 this only worked while *Activate External User Creation* was on; from v5.1 it works either way, so you can leave public sign-up off.
+Now your users can log in with their Active Directory usernames and passwords. The first time someone logs in, web2project creates their user account and contact. From v5.1 they get the role in *Role for New LDAP Users* and can start at once; with that setting at None (and in v5.0) they have no role, so give them one in User Admin before they can do anything. In v5.0 this only worked while *Activate External User Creation* was on; from v5.1 it works either way, so you can leave public sign-up off.

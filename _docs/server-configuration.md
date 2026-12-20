@@ -77,6 +77,38 @@ Values are in seconds unless followed by one letter: `h` (hours), `d` (days), `m
 
 Each login is recorded in the access log, which feeds the user list's Online/Offline status and the Active Sessions tab in User Admin. A login stays open until the user logs out or the session expires.
 
+## Behind a reverse proxy (v5.1)
+
+Behind a reverse proxy or load balancer that ends HTTPS, PHP only sees plain HTTP from the proxy. web2project then builds its links with `http://`, doesn't mark the session cookie *Secure*, and records the proxy's address in the login log instead of the user's.
+
+From v5.1, set `W2P_TRUSTED_PROXIES` to your proxies' addresses. For a request that comes from one of them, web2project uses the proxy's `X-Forwarded-Proto`, `X-Forwarded-Host`, `X-Forwarded-Port` and `X-Forwarded-For` headers: links use `https://`, the session cookie is *Secure*, and the login log records the client's address. Requests from any other address ignore those headers, because anyone can send them.
+
+* **Format:** IP addresses and CIDR ranges, IPv4 or IPv6, separated by commas or spaces, for example `10.0.0.0/8, 192.168.1.5`. Invalid entries are skipped and written to the PHP error log.
+* **Where:** in the web server's environment, not in `includes/config.php`, because it is read before `config.php` loads.
+
+```
+# Apache
+SetEnv W2P_TRUSTED_PROXIES "10.0.0.0/8"
+
+# nginx with PHP-FPM
+fastcgi_param W2P_TRUSTED_PROXIES "10.0.0.0/8";
+
+# or in the PHP-FPM pool
+env[W2P_TRUSTED_PROXIES] = "10.0.0.0/8"
+```
+
+The proxy has to send the headers. In nginx, for example:
+
+```
+proxy_set_header X-Forwarded-Proto $scheme;
+proxy_set_header X-Forwarded-Host  $host;
+proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+```
+
+{% include icon-warn.html %} List only your own proxies. A wide range such as `0.0.0.0/0` lets any client choose the scheme, host and address web2project sees.
+
+If you set `fastcgi_param HTTPS on;` (or the Apache equivalent) today, you can keep it. You only need `W2P_TRUSTED_PROXIES` to stop doing that, or to record users' addresses instead of the proxy's in the login log.
+
 ## Time zones
 
 * The **server time zone** is set during installation (System Admin → System Configuration → *Server Timezone*).

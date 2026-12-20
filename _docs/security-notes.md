@@ -56,7 +56,9 @@ From v5.1:
 
 * It runs once a week, when `queuescanner.php` runs from cron (see [Server and Database Configuration](/docs/server-configuration.html#scheduled-tasks-cron)); without the cron job it never runs. A check that gets no answer is tried again a day later.
 * It sends one event over HTTPS with a random install id, which isn't tied to a person, a user account or the site's address. The event holds the versions of web2project and PHP, the database type and its server and client versions, the name and version of each active module, the versions of the gd, curl, libxml, ICU and tidy libraries, the operating system family, the PHP server API and the site's default language. No user data, project data or site address is sent.
-* `stats.web2project.net` is the web2project project's PostHog analytics service.
+* `stats.web2project.net` is PostHog's managed reverse proxy for the web2project project's PostHog analytics. The proxy runs on Cloudflare, which PostHog lists as a subprocessor in its Data Processing Agreement (see [Deploy a reverse proxy](https://posthog.com/docs/advanced/proxy) and [PostHog's subprocessors](https://posthog.com/subprocessors)).
+* The web2project PostHog project discards client IP addresses and has GeoIP enrichment turned off, so no address or location is stored with the event.
+* The latest release comes back from the same host, as the payload of a PostHog feature flag; nothing else is read.
 * System Admin shows when the last check completed, that checks are off, or that a newer version is out, with a warning when that release fixes security problems.
 
 **What to do:** untick the setting to stop every request. Nothing else changes.
@@ -64,6 +66,10 @@ From v5.1:
 ### What the error log holds (v5.1)
 
 When a database statement fails, web2project writes only the table, the record's id and the kind of error to the PHP error log, for example `companies, id 12: invalid value (1366)`. In v5.0, the log and sometimes the page showed the database's own message or the SQL, which can contain the values being saved. To see the failing statement itself, use the database server's own logs.
+
+### Trusted proxies (v5.1)
+
+`W2P_TRUSTED_PROXIES` tells web2project whose `X-Forwarded-*` headers to believe; see [Behind a reverse proxy](/docs/server-configuration.html#behind-a-reverse-proxy-v51). List only your own proxies: a request from a listed address sets the scheme, host and client address web2project sees, so a wide range such as `0.0.0.0/0` lets any client choose them.
 
 ## Fixed in v5.0
 

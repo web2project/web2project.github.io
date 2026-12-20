@@ -88,6 +88,8 @@ v5.1 is not released yet. These notes describe what it changes for an existing s
 * **Lost passwords.** The lost password form now e-mails a link instead of a new password; see [Security Notes](/docs/security-notes.html#lost-passwords-v51).
 * **The update check** is renamed *Check for updates and send version information* and runs weekly from the cron job; see [Security Notes](/docs/security-notes.html#the-update-check).
 * **Time zones.** The database connection now runs in UTC, which corrects session time-outs and date filters on servers that aren't set to UTC.
+* **Behind a reverse proxy?** Set `W2P_TRUSTED_PROXIES` in the web server's environment so links use https and the login log records users' addresses; see [Behind a reverse proxy](/docs/server-configuration.html#behind-a-reverse-proxy-v51).
+* **LDAP and preferences.** Migration 083 adds *Role for New LDAP Users* (None by default, which keeps the old behaviour) and removes the unused *Full LDAP Connect String* setting and *Show Parent Tasks Expanded by Default* preference. To connect over LDAPS, put the URI in *LDAP Host*; see [LDAP Settings](/modules/system-admin.html#ldap-settings).
 * **Add On modules.** Check them against the [v5.1 changes](/docs/upgrading-modules-to-5.html#changes-in-v51) in the add-on guide.
 
 ## Convert from dotProject

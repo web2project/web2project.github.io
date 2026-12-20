@@ -77,7 +77,7 @@ Department | The User's department
 
 <a href="/assets/docs/users/inactive.png"><img src="/assets/docs/users/thumb-inactive.png" alt="Users: inactive users" /></a>
 
-Inactive users are users who do not have a Role assigned to them. When a person signs up from the login page they start here, and the system administrator receives an e-mail asking them to assign a Role. A login name chosen at sign-up may only contain letters and digits, must be at least the *Minimum Username Length* (System Admin → System Configuration) and is stored in lower case. New LDAP users also start here.
+Inactive users are users who do not have a Role assigned to them. When a person signs up from the login page they start here, and the system administrator receives an e-mail asking them to assign a Role. A login name chosen at sign-up may only contain letters and digits, must be at least the *Minimum Username Length* (System Admin → System Configuration) and is stored in lower case. New LDAP users also start here, unless *Role for New LDAP Users* (System Admin → System Configuration, v5.1) gives them a role.
 
 {% include icon-warn.html %} Public sign-up is on by default in v5.0, and off on new v5.1 installs. It has bot protection but no captcha; see [Security Notes](/docs/security-notes.html#public-sign-up-is-on-by-default) before you turn it on or leave it on.
 
