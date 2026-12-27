@@ -148,5 +148,3 @@ Before you do anything else, search in both the [Discussions](https://github.com
 ### Why are you writing this manual and what are you getting out of this?
 
 Keith Casey and CaseySoftware, LLC have been deeply involved with web2project since its inception and led the community effort throughout its lifetime. This manual is one aspect of this effort and will hopefully encourage additional organizations to use web2project and improve the overall system and the community as a whole. Any and all proceeds from this book will be used to support the project’s infrastructure.
-
-If you are interested in additional training, support, or custom development, please feel free to contact us at [CaseySoftware.com](https://caseysoftware.com).
